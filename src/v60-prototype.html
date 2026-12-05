@@ -214,7 +214,7 @@ ar:{
 }};
 const COUNTRIES=['ET','CO','KE','BR','YE','SA','PA','GT','CR','RW','ID','HN','PE','SV','EC','UG','MY','BL','XX'];
 /* Roots Roastery catalog, from rootsroastery.net product pages, refreshed 2026-10-23 */
-const ROOTS_CHECKED='2026-11-28';
+const ROOTS_CHECKED='2026-12-05';
 const ROOTS=[
   {cid:'r1',name:'Brazil Diamond',origin:'BR',region:'',process:'natural',alt:'',notes:'Dark chocolate, nuts',uses:['espresso','milk'],price:'4.00'},
   {cid:'r2',name:'Cocoa Caramel Blend',origin:'BL',blend:['BR','CO'],region:'Brazil, Colombia',process:'other',pnote:'Blend',alt:'',notes:'Chocolate, caramel',uses:['espresso','milk'],price:'4.50'},
@@ -240,7 +240,11 @@ const ROOTS=[
   {cid:'r22',name:'Colombia Decaf – Tumbaga Sugarcane',origin:'CO',region:'Tumbaga',process:'washed',decaf:true,alt:'1400–2100',notes:'Chocolate, brown sugar, sweetness',uses:['espresso','filter'],price:'5.00'},
   {cid:'r23',name:'Yemen Anas Anaerobic',origin:'YE',region:'Haraz – Anas',process:'anaerobic',alt:'',notes:'Mango, apple, chocolate',uses:['filter'],price:'9.50'},
   {cid:'r24',name:'Salvador Divisadero',origin:'SV',region:'Divisadero',process:'washed',alt:'',notes:'Chocolate, caramel, sweetness',uses:['espresso','milk'],price:'4.25'},
-  {cid:'r25',name:'Ethiopia Lachu 89',origin:'ET',region:'Lachu',process:'natural',alt:'1900–2100',notes:'Honey, blueberry, caramel · score 89',uses:['espresso','filter'],price:'5.75'}
+  {cid:'r25',name:'Ethiopia Lachu 89',origin:'ET',region:'Lachu',process:'natural',alt:'1900–2100',notes:'Honey, blueberry, caramel · score 89',uses:['espresso','filter'],price:'5.75'},
+  {cid:'r26',name:'Ethiopia Abdosh',origin:'ET',region:'Abdosh',process:'other',alt:'',notes:'',uses:[],price:'5.50'},
+  {cid:'r27',name:'Costa Rica El Patalillo',origin:'CR',region:'El Patalillo',process:'natural',alt:'1100–1310',notes:'Honey, peach, milk chocolate',uses:['espresso','filter'],price:'5.50'},
+  {cid:'r28',name:'Uganda Mama Betty',origin:'UG',region:'',process:'other',pnote:'Long fermentation',alt:'1850–1950',notes:'Kiwi, pineapple, tropical fruit',uses:['espresso','filter'],price:'5.00'},
+  {cid:'r29',name:'Ethiopia Arsi Nensebo',origin:'ET',region:'Nensebo',process:'natural',alt:'1945–1970',notes:'Apricot, blueberry, sweetness',uses:['espresso','filter'],price:'5.25'}
 ];
 function roastGuess(c){return c.uses.includes('filter')?'ml':(c.uses.length?'md':'m');}
 /* Jebla Coffee Roastry, 250 g bags, from jeblacoffeeroasters.com/collections/omni-roast-1 on 2026-10-23 */
@@ -260,7 +264,8 @@ const JEBLA=[
   {cid:'j13',name:'Zorro',origin:'CO',region:'',process:'natural',alt:'1710',notes:'Mango, red berries, cherry, chocolate · SCA 88',uses:['espresso','filter'],price:'7.500',soldOut:true},
   {cid:'j14',name:'Duraz',origin:'CO',region:'',process:'other',pnote:'Co-ferment',alt:'',notes:'Peach, strawberry, cantaloupe · SCA 88',uses:[],price:'6.500'},
   {cid:'j15',name:'Kongo',origin:'ET',region:'Kongo',process:'other',pnote:'Diwani',alt:'2200',notes:'Red fruits, cherry, peach, honey',uses:['filter'],price:'7.500'},
-  {cid:'j16',name:'Dansa',origin:'ET',region:'West Arsi',process:'natural',pnote:'Super natural',alt:'1900–2300',notes:'Apricot, strawberry, honey',uses:['filter'],price:'6.750'}
+  {cid:'j16',name:'Dansa',origin:'ET',region:'West Arsi',process:'natural',pnote:'Super natural',alt:'1900–2300',notes:'Apricot, strawberry, honey',uses:['filter'],price:'6.750'},
+  {cid:'j17',name:'Bounty',origin:'CO',region:'',process:'other',pnote:'Infused, 120 h',alt:'',notes:'Coconut chocolate, white chocolate, vanilla, flowers · SCA 86',uses:['filter'],price:'7.000'}
 ];
 /* 48 East Coffee Roasters, filter coffee, from 48e.co/collections/filter-coffee on 2026-10-23. CM = carbonic maceration */
 const EAST48=[
@@ -287,8 +292,8 @@ const LOGOS={jebla:'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDB
 function logo(r,sz){return LOGOS[r.id]?'<img src="'+LOGOS[r.id]+'" alt="" width="'+sz+'" height="'+sz+'" style="flex:none;width:'+sz+'px;height:'+sz+'px;border-radius:50%;object-fit:cover;border:1.5px solid var(--line)">':'';}
 const ROASTERIES=[
   {id:'roots',short:{en:'Roots',ar:'روتس'},brand:'Roots Roastery',name:{en:'Roots Roastery',ar:'محمصة روتس'},place:{en:'Shuwaikh, Kuwait',ar:'الشويخ، الكويت'},mark:'R',site:'rootsroastery.net',url:'https://rootsroastery.net/en/product-category/coffee-beans/',checked:ROOTS_CHECKED,items:ROOTS},
-  {id:'jebla',short:{en:'Jebla',ar:'جبلة'},brand:'Jebla Coffee Roastry',name:{en:'Jebla Coffee Roastry',ar:'محمصة جبلة'},place:{en:'Kuwait',ar:'الكويت'},mark:'J',site:'jeblacoffeeroasters.com',url:'https://jeblacoffeeroasters.com/collections/omni-roast-1',checked:'2026-11-28',items:JEBLA},
-  {id:'east48',short:{en:'48 East',ar:'٤٨ إيست'},brand:'48 East Coffee Roasters',name:{en:'48 East Coffee Roasters',ar:'محمصة ٤٨ إيست'},place:{en:'Kuwait',ar:'الكويت'},mark:'48',site:'48e.co',url:'https://48e.co/collections/filter-coffee',checked:'2026-11-28',items:EAST48}
+  {id:'jebla',short:{en:'Jebla',ar:'جبلة'},brand:'Jebla Coffee Roastry',name:{en:'Jebla Coffee Roastry',ar:'محمصة جبلة'},place:{en:'Kuwait',ar:'الكويت'},mark:'J',site:'jeblacoffeeroasters.com',url:'https://jeblacoffeeroasters.com/collections/omni-roast-1',checked:'2026-12-05',items:JEBLA},
+  {id:'east48',short:{en:'48 East',ar:'٤٨ إيست'},brand:'48 East Coffee Roasters',name:{en:'48 East Coffee Roasters',ar:'محمصة ٤٨ إيست'},place:{en:'Kuwait',ar:'الكويت'},mark:'48',site:'48e.co',url:'https://48e.co/collections/filter-coffee',checked:'2026-12-05',items:EAST48}
 ];
 function roasteryOf(cid){return ROASTERIES.find(r=>r.items.some(x=>x.cid===cid));}
 function catItem(cid){const r=roasteryOf(cid);return r?r.items.find(x=>x.cid===cid):null;}
